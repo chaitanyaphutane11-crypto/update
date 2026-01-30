@@ -1,0 +1,1 @@
+ng serve --ssl true --ssl-cert ./localhost.crt --ssl-key ./localhost.key --port 4300

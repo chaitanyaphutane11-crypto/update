@@ -1,0 +1,102 @@
+{
+  "_type": "Project",
+  "_id": "frontend-project",
+  "name": "JWT Frontend Project",
+  "ownedElements": [
+    {
+      "_type": "UMLModel",
+      "_id": "frontend-model",
+      "name": "FrontendModel",
+      "ownedElements": [
+        {
+          "_type": "UMLClass",
+          "_id": "login-component",
+          "name": "LoginComponent",
+          "attributes": [
+            { "_type": "UMLAttribute", "name": "username", "type": "string", "visibility": "private" },
+            { "_type": "UMLAttribute", "name": "password", "type": "string", "visibility": "private" }
+          ],
+          "operations": [
+            {
+              "_type": "UMLOperation",
+              "name": "login",
+              "visibility": "public",
+              "returnType": "void",
+              "specification": "import { Component } from '@angular/core';\nimport { AuthService } from './auth.service';\n\n@Component({ selector: 'app-login', templateUrl: './login.component.html' })\nexport class LoginComponent {\n  username: string = '';\n  password: string = '';\n  constructor(private authService: AuthService) {}\n\n  login(): void {\n    this.authService.login(this.username, this.password).subscribe(res => {\n      localStorage.setItem('jwtToken', res.token);\n    });\n  }\n\n  clear(): void {\n    this.username = '';\n    this.password = '';\n  }\n}"
+            }
+          ]
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "auth-service",
+          "name": "AuthService",
+          "operations": [
+            {
+              "_type": "UMLOperation",
+              "name": "login",
+              "visibility": "public",
+              "parameters": [
+                { "_type": "UMLParameter", "name": "username", "type": "string" },
+                { "_type": "UMLParameter", "name": "password", "type": "string" }
+              ],
+              "returnType": "Observable<LoginResponse>",
+              "specification": "import { Injectable } from '@angular/core';\nimport { HttpClient } from '@angular/common/http';\nimport { Observable } from 'rxjs';\n\n@Injectable({ providedIn: 'root' })\nexport class AuthService {\n  constructor(private http: HttpClient) {}\n\n  login(username: string, password: string): Observable<LoginResponse> {\n    return this.http.post<LoginResponse>('http://localhost:5000/api/auth/login', { username, password });\n  }\n\n  getToken(): string {\n    return localStorage.getItem('jwtToken') || '';\n  }\n\n  logout(): void {\n    localStorage.removeItem('jwtToken');\n  }\n}"
+            }
+          ]
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "jwt-interceptor",
+          "name": "JwtInterceptor",
+          "operations": [
+            {
+              "_type": "UMLOperation",
+              "name": "intercept",
+              "visibility": "public",
+              "parameters": [
+                { "_type": "UMLParameter", "name": "req", "type": "HttpRequest<any>" },
+                { "_type": "UMLParameter", "name": "next", "type": "HttpHandler" }
+              ],
+              "returnType": "Observable<HttpEvent<any>>",
+              "specification": "import { Injectable } from '@angular/core';\nimport { HttpInterceptor, HttpRequest, HttpHandler, HttpEvent } from '@angular/common/http';\nimport { Observable } from 'rxjs';\nimport { AuthService } from './auth.service';\n\n@Injectable()\nexport class JwtInterceptor implements HttpInterceptor {\n  constructor(private authService: AuthService) {}\n\n  intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {\n    const token = this.authService.getToken();\n    if (token) {\n      req = req.clone({ setHeaders: { Authorization: `Bearer ${token}` } });\n    }\n    return next.handle(req);\n  }\n}"
+            }
+          ]
+        },
+        {
+          "_type": "UMLAssociation",
+          "_id": "assoc-login-auth",
+          "end1": {
+            "_type": "UMLAssociationEnd",
+            "reference": "login-component",
+            "name": "authService",
+            "navigable": true,
+            "multiplicity": "1"
+          },
+          "end2": {
+            "_type": "UMLAssociationEnd",
+            "reference": "auth-service",
+            "navigable": true,
+            "multiplicity": "1"
+          }
+        },
+        {
+          "_type": "UMLAssociation",
+          "_id": "assoc-interceptor-auth",
+          "end1": {
+            "_type": "UMLAssociationEnd",
+            "reference": "jwt-interceptor",
+            "name": "authService",
+            "navigable": true,
+            "multiplicity": "1"
+          },
+          "end2": {
+            "_type": "UMLAssociationEnd",
+            "reference": "auth-service",
+            "navigable": true,
+            "multiplicity": "1"
+          }
+        }
+      ]
+    }
+  ]
+}

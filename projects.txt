@@ -1,0 +1,37 @@
+Projects
+
+Remittances
+Bill Payment Portal
+Randall Reilly
+Airify
+Stock Exchange Portal
+PDRS
+
+
+Overview
+
+Remittances and Bill Payment Portal are projects developed for IndusInd bank. Remittances is a website for handing user data. Bill Payment Portal is a mobile app for managing user bill payments.
+Randall Reilly and Airify are projects developed for Infysion Technologies. Randall Reilly is a website for viewing documents for users. Airify is a mobile app for viewing the weather forecast details.
+Stock Exchange Portal is a project developed for NSE. Stock Exchange portal is a website for managing user stock data.
+PDRS is a project developed for Capgemini.  PDRS is a website for managing the manufacturing components for car brands. 
+
+Technical Details
+
+Remittances is developed using .net MVC 5 and angular 20 for frontend.
+ Admin portal developed in .net core 10.0.0 and Web API 2.1. 
+Airify is developed using react 18.2.0 for the frontend and uses WEB API 2.1 for the backend.
+Stock Exchange Portal is developed in .net MVC 5 and angular 11 for frontend and developed in .net 8.0 for Web APIs. 
+PDRS is developed using .net MVC 4 and angular 7.
+
+Role and Responsibilities
+
+Working for the Full-stack development for the entire
+application including frontend and backend.
+ Resolving issues in existing as well as new modules across applications.
+Implementing new features in existing code.
+Mentoring junior developers and helping them to understand the business logic.
+Debugging and error resolution using error logs.
+Handling cross functional modules.
+Client interaction and timely delivery of code and documentation. 
+SQL query and C# optimization.
+Development using agile and waterfall methodologies.

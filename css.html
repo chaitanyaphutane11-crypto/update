@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DI Lifetimes vs Injection Types</title>
+  <style>
+    body {
+      background: #0f172a;
+      color: #e5e7eb;
+      font-family: system-ui, sans-serif;
+      padding: 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 200px repeat(3, 1fr);
+      gap: 12px;
+      border: 1px solid #374151;
+    }
+    .grid div {
+      padding: 12px;
+      border: 1px solid #374151;
+      border-radius: 6px;
+      background: #1f2937;
+      font-size: 0.85rem;
+    }
+    .header {
+      background: #111827;
+      font-weight: bold;
+      text-align: center;
+      color: #facc15;
+    }
+    .row-header {
+      background: #1e3a8a;
+      font-weight: bold;
+      color: #fff;
+    }
+    pre {
+      background: #0b1020;
+      padding: 6px;
+      border-radius: 4px;
+      overflow-x: auto;
+      color: #d1d5db;
+    }
+  </style>
+</head>
+<body>
+  <h1>Dependency Injection Comparison Grid</h1>
+  <div class="grid">
+    <!-- Header Row -->
+    <div class="header">Injection Type</div>
+    <div class="header">Singleton</div>
+    <div class="header">Scoped</div>
+    <div class="header">Transient</div>
+
+    <!-- Constructor -->
+    <div class="row-header">Constructor</div>
+    <div>
+      One instance for app lifetime.<br/>
+      <pre><code>services.AddSingleton&lt;ILogger, ConsoleLogger&gt;();
+
+public class HomeController {
+    private readonly ILogger _logger;
+    public HomeController(ILogger logger) {
+        _logger = logger;
+    }
+}</code></pre>
+    </div>
+    <div>
+      One instance per request.<br/>
+      <pre><code>services.AddScoped&lt;DbContext&gt;();
+
+public class OrdersController {
+    private readonly DbContext _db;
+    public OrdersController(DbContext db) {
+        _db = db;
+    }
+}</code></pre>
+    </div>
+    <div>
+      New instance every time.<br/>
+      <pre><code>services.AddTransient&lt;IHelper, Helper&gt;();
+
+public class UtilController {
+    private readonly IHelper _helper;
+    public UtilController(IHelper helper) {
+        _helper = helper;
+    }
+}</code></pre>
+    </div>
+
+    <!-- Property -->
+    <div class="row-header">Property</div>
+    <div>
+      Singleton property set once.<br/>
+      <pre><code>services.AddSingleton&lt;ConfigService&gt;();
+
+public class Consumer {
+    public ConfigService Config { get; set; }
+}</code></pre>
+    </div>
+    <div>
+      Scoped property per request.<br/>
+      <pre><code>services.AddScoped&lt;UserContext&gt;();
+
+public class Consumer {
+    public UserContext Context { get; set; }
+}</code></pre>
+    </div>
+    <div>
+      Transient property each time.<br/>
+      <pre><code>services.AddTransient&lt;Formatter&gt;();
+
+public class Consumer {
+    public Formatter Format { get; set; }
+}</code></pre>
+    </div>
+
+    <!-- Field -->
+    <div class="row-header">Field</div>
+    <div>
+      Singleton field via reflection.<br/>
+      <pre><code>[Inject]
+private ILogger _logger;</code></pre>
+    </div>
+    <div>
+      Scoped field per request.<br/>
+      <pre><code>[Inject]
+private DbContext _db;</code></pre>
+    </div>
+    <div>
+      Transient field each time.<br/>
+      <pre><code>[Inject]
+private Helper _helper;</code></pre>
+    </div>
+  </div>
+</body>
+</html>

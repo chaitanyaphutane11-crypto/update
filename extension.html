@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>MEF Attribute Toggle Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      margin: 0;
+      background: #0f172a;
+      color: #e5e7eb;
+      font-family: system-ui, sans-serif;
+      padding: 20px;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 20px;
+    }
+    .sidebar, .content {
+      background: #1f2937;
+      border: 1px solid #374151;
+      border-radius: 8px;
+      padding: 16px;
+    }
+    h1 { margin-top: 0; }
+    pre {
+      background: #0b1020;
+      border-radius: 8px;
+      padding: 12px;
+      font-family: ui-monospace, monospace;
+      font-size: 0.9rem;
+      overflow-x: auto;
+    }
+    .attr {
+      background: #facc15;
+      color: #111827;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: bold;
+    }
+    .toggle-group {
+      margin-bottom: 12px;
+    }
+    .toggle-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <h1>Toggle Attributes</h1>
+      <p>Uncheck to simulate removing attributes (MEF discovery breaks).</p>
+      <div class="toggle-group">
+        <label><input type="checkbox" id="exportAttr" checked> [Export]</label>
+        <label><input type="checkbox" id="contentAttr" checked> [ContentType]</label>
+        <label><input type="checkbox" id="roleAttr" checked> [TextViewRole]</label>
+        <label><input type="checkbox" id="userVisibleAttr" checked> [UserVisible]</label>
+      </div>
+    </aside>
+
+    <main class="content">
+      <h1>Visual Studio Extension (Attribute‑based)</h1>
+
+      <h2>Listener</h2>
+      <pre id="listenerCode"><code>
+<span class="attr">[Export(typeof(IWpfTextViewCreationListener))]</span>
+<span class="attr">[ContentType("text")]</span>
+<span class="attr">[TextViewRole(PredefinedTextViewRoles.Document)]</span>
+internal sealed class HighlightWordTextViewCreationListener : IWpfTextViewCreationListener {
+    public void TextViewCreated(IWpfTextView textView) {
+        var currentWords = Options.HighlightOptionsPage.CurrentWords;
+        textView.Properties.GetOrCreateSingletonProperty(
+            () => new HighlightWordTagger(textView, currentWords)
+        );
+    }
+}
+</code></pre>
+
+      <h2>Format Definition</h2>
+      <pre id="formatCode"><code>
+<span class="attr">[Export(typeof(EditorFormatDefinition))]</span>
+<span class="attr">[Name("HighlightWordFormat")]</span>
+<span class="attr">[UserVisible(true)]</span>
+internal sealed class HighlightWordFormatDefinition : MarkerFormatDefinition {
+    public HighlightWordFormatDefinition() {
+        this.BackgroundColor = Colors.Yellow;
+        this.DisplayName = "Word Highlighter";
+        this.ZOrder = 5;
+    }
+}
+</code></pre>
+    </main>
+  </div>
+
+  <script>
+    function toggleAttr(id, selectorText) {
+      const checkbox = document.getElementById(id);
+      checkbox.addEventListener('change', () => {
+        document.querySelectorAll('.attr').forEach(attr => {
+          if (attr.textContent.includes(selectorText)) {
+            attr.style.display = checkbox.checked ? 'inline' : 'none';
+          }
+        });
+      });
+    }
+
+    toggleAttr('exportAttr', '[Export');
+    toggleAttr('contentAttr', '[ContentType');
+    toggleAttr('roleAttr', '[TextViewRole');
+    toggleAttr('userVisibleAttr', '[UserVisible');
+  </script>
+</body>
+</html>

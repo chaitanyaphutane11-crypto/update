@@ -1,0 +1,84 @@
+{
+  "_type": "Project",
+  "_id": "backend-project",
+  "name": "JWT Backend Project",
+  "ownedElements": [
+    {
+      "_type": "UMLModel",
+      "_id": "backend-model",
+      "name": "BackendModel",
+      "ownedElements": [
+        {
+          "_type": "UMLClass",
+          "_id": "login-model",
+          "name": "LoginModel",
+          "attributes": [
+            { "_type": "UMLAttribute", "name": "Username", "type": "string", "visibility": "public" },
+            { "_type": "UMLAttribute", "name": "Password", "type": "string", "visibility": "public" }
+          ]
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "jwt-service",
+          "name": "JwtService",
+          "operations": [
+            {
+              "_type": "UMLOperation",
+              "name": "GenerateToken",
+              "visibility": "public",
+              "parameters": [
+                { "_type": "UMLParameter", "name": "username", "type": "string" }
+              ],
+              "returnType": "string",
+              "specification": "using System;\nusing System.IdentityModel.Tokens.Jwt;\nusing Microsoft.IdentityModel.Tokens;\nusing System.Text;\n\npublic string GenerateToken(string username) {\n    var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(\"SuperSecretKey12345\"));\n    var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);\n    var token = new JwtSecurityToken(\n        issuer: \"yourdomain.com\",\n        audience: \"yourdomain.com\",\n        expires: DateTime.Now.AddMinutes(30),\n        signingCredentials: creds);\n    return new JwtSecurityTokenHandler().WriteToken(token);\n}"
+            },
+            {
+              "_type": "UMLOperation",
+              "name": "ValidateToken",
+              "visibility": "public",
+              "parameters": [
+                { "_type": "UMLParameter", "name": "token", "type": "string" }
+              ],
+              "returnType": "bool",
+              "specification": "return !string.IsNullOrEmpty(token);"
+            }
+          ]
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "auth-controller",
+          "name": "AuthController",
+          "operations": [
+            {
+              "_type": "UMLOperation",
+              "name": "Login",
+              "visibility": "public",
+              "parameters": [
+                { "_type": "UMLParameter", "name": "model", "type": "LoginModel" }
+              ],
+              "returnType": "IActionResult",
+              "specification": "using Microsoft.AspNetCore.Mvc;\n\n[ApiController]\n[Route(\"api/[controller]\")]\npublic class AuthController : ControllerBase {\n    private readonly JwtService _jwtService;\n    public AuthController(JwtService jwtService) {\n        _jwtService = jwtService;\n    }\n\n    [HttpPost(\"login\")]\n    public IActionResult Login(LoginModel model) {\n        if (model.Username == \"admin\" && model.Password == \"password\") {\n            var token = _jwtService.GenerateToken(model.Username);\n            return Ok(new { token });\n        }\n        return Unauthorized();\n    }\n}"
+            }
+          ]
+        },
+        {
+          "_type": "UMLAssociation",
+          "_id": "assoc-auth-jwt",
+          "end1": {
+            "_type": "UMLAssociationEnd",
+            "reference": "auth-controller",
+            "name": "jwtService",
+            "navigable": true,
+            "multiplicity": "1"
+          },
+          "end2": {
+            "_type": "UMLAssociationEnd",
+            "reference": "jwt-service",
+            "navigable": true,
+            "multiplicity": "1"
+          }
+        }
+      ]
+    }
+  ]
+}

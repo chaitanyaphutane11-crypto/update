@@ -1,0 +1,11 @@
+{
+  "name": "staruml-typescript",
+  "title": "TypeScript Support",
+  "description": "Adds TypeScript code generation for UML models in StarUML.",
+  "version": "1.0.0",
+  "author": "Your Name",
+  "engines": {
+    "staruml": ">=4.0.0"
+  },
+  "main": "main.js"
+}

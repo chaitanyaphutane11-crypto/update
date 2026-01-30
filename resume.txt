@@ -1,0 +1,279 @@
+Communication (Good)
+ ★ ★ ★ ★ ★
+ Hobbies
+ Cricket
+ Listening Songs
+ Bike Riding
+ Sports
+ Chaitanya Phutane (12.1 Years)
+ Role - Asp.Net Web forms Developer | Asp.Net MVC Developer | .Net
+ Core Developer | Full-Stack Developer (Asp.Net MVC + Angular / React)
+ | Full-Stack Developer (.Net Core + Angular / React) | MS SQL Developer
+ | Windows Application Developer | WPF Developer
+ CV Highlights
+ Experienced .NET Core developer delivering high quality web
+ application.
+ Experienced ASP.NET MVC developer delivering high quality web
+ application.
+ Experienced ASP.NET Web Forms developer delivering high quality
+ web application.
+ Experienced fullstack developer with .NET Core and Angular
+ expertise.
+ Experienced fullstack developer with Asp.NET Web API and Angular
+ expertise.
+ Worked in an Agile team of .NET developers for a fast-paced software
+ development company.
+ Web Development Professional with a deep passion for technology,
+ extensive technological expertise, and well-developed teamwork
+ abilities.
+ I have tremendous involvement with creating custom web
+ applications in ASP .NET for different enterprises and business sizes,
+ equipped for extracting important domain information
+ Experienced in database defragmentation while optimizing the entire
+ SQL queries,imrpoving database performance and loading speed by
+ 70 %
+ Experienced in database defragmentation while optimizing the entire
+ SQL queries,imrpoving database performance and loading speed by
+ 70 %
+ Primary Skills
+ VS Unit 4.0 Years Expert
+ J Unit 2.0 Years Expert
+ X Unit 3.0 Years Expert
+ N Unit 3.0 Years Expert
+ Asp.Net Web Forms 3.0 Years Advanced
+ Asp.Net MVC 3 3.0 Years Advanced
+ Asp.Net MVC 5 3.0 Years Advanced
+Asp.Net Core
+ 5.0 Years
+ Expert
+ WCF
+ MVC Web API
+ Web Hooks
+ .Net Core API
+ 2.0 Years
+ 5.0 Years
+ 3.0 Years
+ 5.0 Years
+ Advanced
+ Expert
+ Advanced
+ Expert
+ Secondary Skills
+ Asp.Net MVC 4
+ Tools
+ Methodology / Concepts
+ Visual Code
+ Visual Studio 2010
+ Visual Studio 2013
+ Visual Studio 2015
+ Visual Studio 2017
+ Visual Studio 2019
+ Visual Studio 2022
+ SQL Server Mgmt
+ Studio 2005
+ SQL Server Mgmt
+ Studio 2008
+ SQL Server Mgmt
+ Studio 2008 R2
+ SQL Server Mgmt
+ Studio 2012
+ SQL Server Mgmt
+ Studio 2014
+ SQL Server Mgmt
+ Studio 16
+ SQL Server Mgmt
+ Studio 17
+ SQL Server Mgmt
+ Studio 18
+ SQL Server Mgmt
+ Studio 19
+ GIT
+ SVN
+ TFS
+ JIRA
+ MS Project
+ Agile Scrum
+ Waterfall
+ Singleton
+ Repository
+ Factory
+ CQRS
+ Abstract factory
+ Monolithic
+ Service Oriented Architecture
+ MS Clean architecture
+ Microservices
+Seniority
+ People
+ Can mentor juniors / interns
+ Communication
+ Communicate with team
+ Communicate with end client / vendor
+ Engineering Excellence
+ Good at Code Debugging
+ Good at Code Refactoring
+ Good at Architecture Planning
+ Direction
+ Can give suggestion to improve UI / UX
+ Can give suggestion to improve feature(s)
+ Can give suggestion to improve codebase
+ Project Impact
+ Can own feature
+ Can own module
+ Can own entire product
+ Projects
+ Indusforex
+ Overview       
+Team Size: 20
+ Indusforex is a system for handling money transfer. IndusInd Bank
+ offers convenient facilities to remit from India. Indusforex is built by
+ IndusInd bank. Users are able to view money transfer details.
+ Technical Details 
+.net MVC 5 and angular 20 for frontend.
+ NUnit is used for writing unit tests.
+ Web API 2.1 
+Role and Responsibilities
+ Handling cross functional modules.
+ Client interaction and timely delivery of code and documentation.
+ Resolving issues in existing as well as new modules across
+ applications.
+ Implementing new features in existing code.
+Mentoring junior developers and helping them to understand the
+ business logic.
+ Development using agile and waterfall methodologies.
+ Skills: Asp.Net MVC 5 | Asp.Net Core | MVC Web API | Web Hooks | N
+ Unit | .Net Core API
+ Duration: 0 Year(s) 8 Month(s)
+ Indusnet
+ Overview
+ Team Size: 10
+ Bharat Bill Payment System is a system for managing Indian
+ payments. Bharat Bill Payment System payments can also be made
+ using Indusnet website built by IndusInd bank. IndusInd bank users
+ are able to pay Bharat Bill Payment System bills on Indusnet.
+ Various modules such as payment gateway, invoice, pending
+ payments, advance payments are available for users.
+ Users are able to make payments using their PAN and Aadhar cards.
+ Technical Details
+ .net core 10.0.0 and Web API 2.1.
+ Role and Responsibilities
+ Implementing new features in existing code.
+ Debugging and error resolution using error logs.
+ Handling cross functional modules.
+ Implementing new features in existing code.
+ Development using agile and waterfall methodologies.
+ Skills: Asp.Net Core | .Net Core API
+ Duration: 0 Year(s) 4 Month(s)
+ Randall Reilly
+ Overview
+ Team Size: 15
+ Randall Reilly is a company that offers TA tech, RPO, data-driven
+ programmatic campaigns, and customized solutions for various
+ industries. Users can visualize and compare data from various
+ industries on Randall Reilly website built by Infysion.
+ Technical Details
+ .net MVC 5 and angular 17 for frontend.
+ Roles and Responsibilities
+ Debugging and error resolution using error logs.
+ Handling cross functional modules.
+Client interaction and timely delivery of code and documentation.
+ SQL query and C# optimization.
+ Development using agile and waterfall methodologies.
+ Skills: Asp.Net MVC 5 | MVC Web API
+ Duration: 0 Year(s) 6 Month(s)
+ Airify
+ Overview
+ Team Size: 5
+ Airify is a company which is on watch for safety and well-being, by
+ monitoring environmental factors like Air Quality.
+ Mobile app for Android phones by Airify is built by Infysion for viewing
+ the Air Quality details.
+ Use this app to pair your Airify M4000 Indoor Air Quality Monitor to
+ your building's WiFi network to let it start collecting IAQ data for your
+ Airify program.
+ Technical Details
+ react 18.2.0 for the frontend
+ WEB API 2.1 for the backend.
+ Role and Responsibilities
+ Working for the Full-stack development for the entire
+ application including frontend and backend.
+ Resolving issues in existing as well as new modules across
+ applications.
+ Implementing new features in existing code.
+ Mentoring junior developers and helping them to understand the
+ business logic.
+ Debugging and error resolution using error logs
+ Skills: Asp.Net Core | Web Hooks | .Net Core API
+ Duration: 0 Year(s) 4 Month(s)
+ Nse India
+ Overview
+ Team Size: 20
+ Nse India is a website for managing user stock data. The users can
+ purchase various types of stock and compare the stocks to the other
+ stocks on the portal. The users can also view the Daily, Monthly and
+ Yearly comparison for the stocks.
+ Technical Details
+ .net MVC 5 and angular 11 for frontend
+ .net 8.0 for Web APIs.
+Skills: Asp.Net Core | WCF | MVC Web API
+ Team Size: 30
+ Duration: 0 Year(s) 8 Month(s)
+ Daimler
+ Overview
+ Daimler is a truck manufacturer. Website for Daimler trucks is built by
+ Capgemini. The users can replace or order new trucks.
+ Technical Details
+ .net MVC 4 and angular 7.
+ Roles and Responsibilities
+ Working for the Full-stack development for the entire
+ application including frontend and backend.
+ Resolving issues in existing as well as new modules across
+ applications.
+ Implementing new features in existing code.
+ Mentoring junior developers and helping them to understand the
+ business logic.
+ Debugging and error resolution using error logs.
+ Handling cross functional modules.
+ Client interaction and timely delivery of code and documentation.
+ SQL query and C# optimization.
+ Development using agile and waterfall methodologies.
+ Skills: Asp.Net MVC 4 | MVC Web API
+ Duration: 5 Year(s) 5 Month(s)
+ Los Angeles Department of Water and Power
+ Supply
+ Overview
+ Team Size: 5
+ Los Angeles Department Of Water And Power Supply provides water
+ and power facilities for residents and businesses.
+ Website for managing water and power facilities for organizations in
+ Los Angeles is built by 3Di Systems. The users can register for the
+ water and power facilities provided in Los Angeles.
+ Technical Details
+ .net MVC 4 and angular 7.
+ Roles and Responsibilities
+ Handling cross functional modules.
+ Client interaction and timely delivery of code and documentation.
+ SQL query and C# optimization.
+ Development using agile and waterfall methodologies.
+Skills: Asp.Net MVC 4
+ Team Size: 5
+ Duration: 2 Year(s) 1 Month(s)
+ Centrum
+ Overview
+ Centrum is a visa provider for B2B and B2C clients. Website for
+ managing Centrum visa application status is built by ANMsoft
+ Technologies. The users can view the status for the applied visa for
+ the selected country.
+ Technical Details
+ .net MVC 4.
+ Roles and Responsibilites
+ Working for the Full-stack development for the entire
+ application including frontend and backend.
+ Resolving issues in existing as well as new modules across
+ applications.
+ Implementing new features in existing code.
+ Mentoring junior developers and helping them to understand the
+ business logic.
+ Debugging and error resolution using error logs.
+ Skills: Asp.Net MVC 4
+ Duration: 2 Year(s) 1 Month(s)

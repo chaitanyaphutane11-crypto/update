@@ -1,0 +1,59 @@
+{
+  "_type": "Project",
+  "name": "SalesSchema",
+  "ownedElements": [
+    {
+      "_type": "UMLModel",
+      "name": "Main",
+      "ownedElements": [
+        {
+          "_type": "UMLClassDiagram",
+          "name": "ERD",
+          "ownedElements": [
+            {
+              "_type": "UMLClass",
+              "name": "Customer",
+              "attributes": [
+                { "name": "customerId : int <<PK>>" },
+                { "name": "name : string" },
+                { "name": "email : string" },
+                { "name": "address : string" }
+              ]
+            },
+            {
+              "_type": "UMLClass",
+              "name": "Order",
+              "attributes": [
+                { "name": "orderId : int <<PK>>" },
+                { "name": "customerId : int <<FK>>" },
+                { "name": "orderDate : Date" },
+                { "name": "status : string" }
+              ]
+            },
+            {
+              "_type": "UMLClass",
+              "name": "OrderItem",
+              "attributes": [
+                { "name": "orderItemId : int <<PK>>" },
+                { "name": "orderId : int <<FK>>" },
+                { "name": "productId : int <<FK>>" },
+                { "name": "quantity : int" },
+                { "name": "subtotal : double" }
+              ]
+            },
+            {
+              "_type": "UMLClass",
+              "name": "Product",
+              "attributes": [
+                { "name": "productId : int <<PK>>" },
+                { "name": "name : string" },
+                { "name": "price : double" },
+                { "name": "stockQuantity : int" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

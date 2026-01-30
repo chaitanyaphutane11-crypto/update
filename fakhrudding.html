@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Concepts Demo with Code Snippets & Debugging</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      margin: 0;
+      background: #0f172a;
+      color: #e5e7eb;
+      font-family: system-ui, sans-serif;
+      padding: 20px;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 20px;
+    }
+    .sidebar, .content {
+      background: #1f2937;
+      border: 1px solid #374151;
+      border-radius: 8px;
+      padding: 16px;
+    }
+    h1 { margin-top: 0; }
+    .toggle-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }
+    .concept {
+      margin-bottom: 20px;
+      padding: 12px;
+      border: 1px solid #374151;
+      border-radius: 6px;
+      background: #0b1020;
+      display: none;
+    }
+    .concept h2 {
+      margin-top: 0;
+      color: #facc15;
+    }
+    pre {
+      background: #111827;
+      border-radius: 6px;
+      padding: 10px;
+      overflow-x: auto;
+      font-family: ui-monospace, monospace;
+      font-size: 0.85rem;
+      color: #d1d5db;
+    }
+    .attr {
+      background: #facc15;
+      color: #111827;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .warning {
+      background: #dc2626;
+      color: #fff;
+      padding: 6px;
+      border-radius: 4px;
+      margin-top: 8px;
+      display: none;
+    }
+    .debug {
+      background: #1e3a8a;
+      color: #fff;
+      padding: 6px;
+      border-radius: 4px;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <h1>Toggle Concepts</h1>
+      <div class="toggle-group">
+        <label><input type="checkbox" data-target="jwt" checked> JWT Authentication</label>
+        <label><input type="checkbox" data-target="middleware" checked> Middleware</label>
+        <label><input type="checkbox" data-target="project" checked> Project Explanation</label>
+        <label><input type="checkbox" data-target="routing" checked> Routing</label>
+        <label><input type="checkbox" data-target="httpclient" checked> HttpClient</label>
+        <label><input type="checkbox" data-target="filters" checked> Filters</label>
+        <label><input type="checkbox" data-target="di" checked> Dependency Injection</label>
+        <label><input type="checkbox" data-target="patterns" checked> Design Patterns</label>
+        <label><input type="checkbox" data-target="sql" checked> SQL Concepts</label>
+        <label><input type="checkbox" data-target="viewscte" checked> Views vs CTE</label>
+        <label><input type="checkbox" data-target="optimization" checked> Query Optimization</label>
+        <label><input type="checkbox" data-target="indexing" checked> Indexing Types</label>
+      </div>
+    </aside>
+
+    <main class="content">
+      <h1>Concepts with Detailed Code Snippets</h1>
+
+            <!-- JWT -->
+      <div id="jwt" class="concept">
+        <h2>JWT Authentication</h2>
+        <pre><code>// Startup.cs
+services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options => {
+        options.TokenValidationParameters = new TokenValidationParameters {
+            ValidateIssuer = true,
+            ValidateAudience = true,
+            ValidateLifetime = true,
+            ValidateIssuerSigningKey = true,
+            IssuerSigningKey = new SymmetricSecurityKey(
+                Encoding.UTF8.GetBytes("super-secret-key"))
+        };
+    });
+
+<span class="attr">[Authorize]</span>
+public class SecureController : ControllerBase {
+    [HttpGet("profile")]
+    public IActionResult GetProfile() => Ok("User profile data");
+}
+</code></pre>
+        <div class="debug">Debugging: Without [Authorize], any user can hit /profile.</div>
+        <div class="warning">⚠️ Without [Authorize], endpoints are unprotected.</div>
+        <div class="sample">
+          <strong>Sample Input:</strong> GET /profile (with valid JWT)<br/>
+          <strong>Sample Output:</strong> { "message": "User profile data" }
+        </div>
+      </div>
+
+      <!-- Middleware -->
+      <div id="middleware" class="concept">
+        <h2>Middleware</h2>
+        <pre><code>public class LoggingMiddleware {
+    private readonly RequestDelegate _next;
+    public LoggingMiddleware(RequestDelegate next) { _next = next; }
+    public async Task Invoke(HttpContext context) {
+        Console.WriteLine("Request: " + context.Request.Path);
+        await _next(context);
+    }
+}
+
+// Startup.cs
+app.UseMiddleware&lt;LoggingMiddleware&gt;();
+</code></pre>
+        <div class="debug">Debugging: If not registered, requests skip logging.</div>
+        <div class="warning">⚠️ Without middleware registration, pipeline logic is skipped.</div>
+        <div class="sample">
+          <strong>Sample Input:</strong> GET /products<br/>
+          <strong>Sample Output (Console):</strong> Request: /products
+        </div>
+      </div>
+
+      <!-- Routing -->
+      <div id="routing" class="concept">
+        <h2>Routing</h2>
+        <pre><code><span class="attr">[Route("api/[controller]")]</span>
+public class ProductsController : ControllerBase {
+    <span class="attr">[HttpGet("{id}")]</span>
+    public IActionResult GetProduct(int id) => Ok(new { Id = id, Name = "Sample" });
+}
+</code></pre>
+        <div class="debug">Debugging: Without [HttpGet], calling /api/products/1 returns 404.</div>
+        <div class="warning">⚠️ Without routing attributes, endpoints cannot be reached.</div>
+        <div class="sample">
+          <strong>Sample Input:</strong> GET /api/products/1<br/>
+          <strong>Sample Output:</strong> { "Id": 1, "Name": "Sample" }
+        </div>
+      </div>
+
+      <!-- HttpClient -->
+      <div id="httpclient" class="concept">
+        <h2>HttpClient</h2>
+        <pre><code>public class ApiService {
+    private readonly HttpClient _client;
+    public ApiService(HttpClient client) { _client = client; }
+
+    <span class="attr">[HttpGet]</span>
+    public async Task&lt;string&gt; GetProducts() {
+        var response = await _client.GetAsync("/products");
+        return await response.Content.ReadAsStringAsync();
+    }
+}
+</code></pre>
+        <div class="debug">Debugging: If HttpClient isn’t registered via DI, error: "No service for type HttpClient".</div>
+        <div class="warning">⚠️ Without HttpClient DI, API calls fail.</div>
+        <div class="sample">
+          <strong>Sample Input:</strong> Call ApiService.GetProducts()<br/>
+          <strong>Sample Output:</strong> "[{ \"Id\":1, \"Name\":\"Sample\" }, { \"Id\":2, \"Name\":\"Test\" }]"
+        </div>
+      </div>
+
+      <!-- SQL Concepts -->
+      <div id="sql" class="concept">
+        <h2>SQL Concepts</h2>
+        <pre><code>-- Example of JOIN
+SELECT Orders.Id, Customers.Name
+FROM Orders
+INNER JOIN Customers ON Orders.CustomerId = Customers.Id;
+</code></pre>
+        <div class="debug">Debugging: Forgetting the JOIN condition causes a Cartesian product.</div>
+        <div class="sample">
+          <strong>Sample Input:</strong> Run query above<br/>
+          <strong>Sample Output:</strong><br/>
+          Id | Name<br/>
+          1  | Priya<br/>
+          2  | Sakshi
+        </div>
+      </div>
+
+      <!-- Views vs CTE -->
+      <div id="viewscte" class="concept">
+        <h2>Views vs CTE</h2>
+        <pre><code>-- View
+<span class="attr">CREATE VIEW ActiveCustomers AS</span>
+SELECT * FROM Customers WHERE IsActive = 1;
+
+-- CTE
+<span class="attr">WITH ActiveCustomers AS</span> (
+    SELECT * FROM Customers WHERE IsActive = 1
+)
+SELECT * FROM ActiveCustomers;
+</code></pre>
+        <div class="debug">Debugging: Without CREATE VIEW or WITH, queries cannot reuse logic.</div>
+        <div class="warning">⚠️ Removing these keywords breaks query reuse.</div>
+        <div class="sample">
+          <strong>Sample Input:</strong> SELECT * FROM ActiveCustomers<br/>
+          <strong>Sample Output:</strong> Returns only active customers
+        </div>
+      </div>
+
+      <!-- Query Optimization -->
+      <div id="optimization" class="concept">
+        <h2>Query Optimization</h2>
+        <pre><code>-- Inefficient
+SELECT * FROM Customers WHERE City = 'Mumbai';
+
+-- Optimized with index
+<span class="attr">CREATE INDEX IX_Customers_City ON Customers(City);</span>
+SELECT Id, Name FROM Customers WHERE City = 'Mumbai';
+</code></pre>
+        <div class="debug">Debugging: Without an index, SQL Server performs a full table scan.</div>
+        <div class="warning">⚠️ Removing CREATE INDEX causes slow queries.</div>
+        <div class="sample">
+          <strong>Sample Input:</strong> SELECT Id, Name FROM Customers WHERE City='Mumbai'<br/>
+          <strong>Sample Output:</strong> Id | Name<br/> 1 | Priya<br/> 2 | Sakshi
+        </div>
+      </div>
+
+      <!-- Indexing Types -->
+      <div id="indexing" class="concept">
+        <h2>Indexing Types</h2>
+        <pre><code>-- Clustered Index
+<span class="attr">CREATE CLUSTERED INDEX IX_Customers_Id ON Customers(Id);</span>
+
+-- Non-Clustered Index
+<span class="attr">CREATE NONCLUSTERED INDEX IX_Customers_Name ON Customers(Name);</span>
+
+-- Unique Index
+<span class="attr">CREATE UNIQUE INDEX IX_Customers_Email ON Customers(Email);</span>
+</code></pre>
+        <div class="debug">Debugging: Without proper indexing, lookups and joins are slow.</div>
+        <div class="warning">⚠️ Removing index definitions makes queries inefficient.</div>
+        <div class="sample">
+          <strong>Sample Input:</strong> SELECT * FROM Customers WHERE Email='test@example.com'<br/>
+          <strong>Sample Output:</strong> Returns single row due to unique index
+        </div>
+      </div>
+	        <!-- Filters -->
+      <div id="filters" class="concept">
+        <h2>Filters</h2>
+        <pre><code>public class CustomAuthFilter : IAuthorizationFilter {
+    public void OnAuthorization(AuthorizationFilterContext context) {
+        if (!context.HttpContext.User.Identity.IsAuthenticated) {
+            context.Result = new UnauthorizedResult();
+        }
+    }
+}
+
+// Register filter in DI
+services.AddScoped&lt;CustomAuthFilter&gt;();
+
+<span class="attr">[ServiceFilter(typeof(CustomAuthFilter))]</span>
+public class SecureController : Controller {
+    public IActionResult Index() => View();
+}
+</code></pre>
+        <div class="debug">Debugging: Without [ServiceFilter] (or registration in DI), authorization logic is bypassed and unauthenticated users can access views.</div>
+        <div class="warning">⚠️ Without filters, cross-cutting concerns (auth, logging, validation) are skipped.</div>
+        <div class="sample">
+          <strong>Sample Input:</strong> GET /Secure/Index (unauthenticated)<br/>
+          <strong>Sample Output:</strong> 401 Unauthorized (filter blocks access)
+        </div>
+      </div>
+
+      <!-- Dependency Injection -->
+      <div id="di" class="concept">
+        <h2>Dependency Injection</h2>
+        <pre><code>public interface IMessageService {
+    void Send(string message);
+}
+public class EmailService : IMessageService {
+    public void Send(string message) => Console.WriteLine("Email: " + message);
+}
+
+// Startup.cs
+<span class="attr">services.AddScoped&lt;IMessageService, EmailService&gt;();</span>
+
+public class HomeController : Controller {
+    private readonly IMessageService _service;
+    public HomeController(IMessageService service) { _service = service; }
+
+    [HttpPost("notify")]
+    public IActionResult Notify([FromBody] string msg) {
+        _service.Send(msg);
+        return Ok("Sent");
+    }
+}
+</code></pre>
+        <div class="debug">Debugging: Without DI registration, runtime throws: InvalidOperationException: Unable to resolve service for type 'IMessageService'.</div>
+        <div class="warning">⚠️ Without DI registration, controllers cannot resolve dependencies.</div>
+        <div class="sample">
+          <strong>Sample Input:</strong> POST /notify with body "Hello Priya"<br/>
+          <strong>Sample Output:</strong> "Sent" (Console logs: Email: Hello Priya)
+        </div>
+      </div>
+
+      <!-- Design Patterns -->
+      <div id="patterns" class="concept">
+        <h2>Design Patterns</h2>
+        <pre><code>// Factory Pattern
+public interface IShape { void Draw(); }
+public class Circle : IShape { public void Draw() => Console.WriteLine("Circle"); }
+public class Square : IShape { public void Draw() => Console.WriteLine("Square"); }
+
+public class ShapeFactory {
+    public IShape GetShape(string type) {
+        return type?.ToLower() switch {
+            "circle" => new Circle(),
+            "square" => new Square(),
+            _ => throw new ArgumentException("Unknown shape")
+        };
+    }
+}
+
+// Strategy Pattern
+public interface IPricingStrategy { decimal Price(decimal basePrice); }
+public class RegularPricing : IPricingStrategy { public decimal Price(decimal basePrice) => basePrice; }
+public class DiscountPricing : IPricingStrategy { public decimal Price(decimal basePrice) => basePrice * 0.9m; }
+
+public class Cart {
+    private readonly IPricingStrategy _strategy;
+    public Cart(IPricingStrategy strategy) { _strategy = strategy; }
+    public decimal Checkout(decimal basePrice) => _strategy.Price(basePrice);
+}
+</code></pre>
+        <div class="debug">Debugging: Without a factory, creation logic spreads across code; without strategy, pricing rules become hard-coded and brittle.</div>
+        <div class="warning">⚠️ Removing factory/strategy abstractions increases coupling and reduces testability.</div>
+        <div class="sample">
+          <strong>Sample Input:</strong> new ShapeFactory().GetShape("circle").Draw()<br/>
+          <strong>Sample Output:</strong> Console: "Circle"<br/><br/>
+          <strong>Sample Input:</strong> new Cart(new DiscountPricing()).Checkout(100m)<br/>
+          <strong>Sample Output:</strong> 90.00
+        </div>
+      </div>
+	  
+    </main>
+  </div>
+
+  <script>
+    // Initialize state on page load
+    document.querySelectorAll('.toggle-group input[type="checkbox"]').forEach(cb => {
+      const targetId = cb.getAttribute('data-target');
+      const section = document.getElementById(targetId);
+      if (section) {
+        section.style.display = cb.checked ? 'block' : 'none';
+      }
+      // Add change listener
+      cb.addEventListener('change', () => {
+        if (section) {
+          section.style.display = cb.checked ? 'block' : 'none';
+        }
+      });
+    });
+
+    // Toggle attribute simulation: click on attribute span to hide/show
+    document.querySelectorAll('.attr').forEach(attr => {
+      attr.addEventListener('click', () => {
+        const warning = attr.closest('.concept').querySelector('.warning');
+        if (attr.style.display !== 'none') {
+          attr.style.display = 'none';
+          if (warning) warning.style.display = 'block';
+        } else {
+          attr.style.display = 'inline';
+          if (warning) warning.style.display = 'none';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

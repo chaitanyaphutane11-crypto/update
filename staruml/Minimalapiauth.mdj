@@ -1,0 +1,193 @@
+{
+  "_type": "Project",
+  "_id": "PROJECT1",
+  "name": "Minimal API Auth Project",
+  "ownedElements": [
+    {
+      "_type": "UMLModel",
+      "_id": "MODEL1",
+      "name": "Model",
+      "ownedElements": [
+        {
+          "_type": "UMLClassDiagram",
+          "_id": "DIAGRAM1",
+          "name": "Auth Architecture Diagram",
+          "ownedViews": []
+        },
+        {
+          "_type": "UMLPackage",
+          "_id": "PKG_ENDPOINTS",
+          "name": "Endpoints",
+          "ownedElements": [
+            {
+              "_type": "UMLClass",
+              "_id": "CLASS_AUTH_ENDPOINTS",
+              "name": "AuthEndpoints",
+              "operations": [
+                {
+                  "_type": "UMLOperation",
+                  "_id": "OP_MAP",
+                  "name": "MapAuthEndpoints",
+                  "parameters": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "_type": "UMLPackage",
+          "_id": "PKG_DOMAIN",
+          "name": "Domain",
+          "ownedElements": [
+            {
+              "_type": "UMLClass",
+              "_id": "CLASS_USER",
+              "name": "User",
+              "attributes": [
+                { "_type": "UMLAttribute", "name": "Id", "type": "Guid" },
+                { "_type": "UMLAttribute", "name": "Email", "type": "string" },
+                { "_type": "UMLAttribute", "name": "PasswordHash", "type": "string" },
+                { "_type": "UMLAttribute", "name": "Role", "type": "string" }
+              ]
+            },
+            {
+              "_type": "UMLClass",
+              "_id": "CLASS_REFRESH_TOKEN",
+              "name": "RefreshToken",
+              "attributes": [
+                { "_type": "UMLAttribute", "name": "Id", "type": "Guid" },
+                { "_type": "UMLAttribute", "name": "Token", "type": "string" },
+                { "_type": "UMLAttribute", "name": "ExpiresAt", "type": "DateTime" },
+                { "_type": "UMLAttribute", "name": "RevokedAt", "type": "DateTime?" },
+                { "_type": "UMLAttribute", "name": "UserId", "type": "Guid" }
+              ]
+            }
+          ]
+        },
+        {
+          "_type": "UMLPackage",
+          "_id": "PKG_MODELS",
+          "name": "Models",
+          "ownedElements": [
+            {
+              "_type": "UMLClass",
+              "_id": "CLASS_REGISTER_REQUEST",
+              "name": "RegisterRequest",
+              "attributes": [
+                { "_type": "UMLAttribute", "name": "Email", "type": "string" },
+                { "_type": "UMLAttribute", "name": "Password", "type": "string" },
+                { "_type": "UMLAttribute", "name": "Role", "type": "string" }
+              ]
+            },
+            {
+              "_type": "UMLClass",
+              "_id": "CLASS_LOGIN_REQUEST",
+              "name": "LoginRequest",
+              "attributes": [
+                { "_type": "UMLAttribute", "name": "Email", "type": "string" },
+                { "_type": "UMLAttribute", "name": "Password", "type": "string" }
+              ]
+            },
+            {
+              "_type": "UMLClass",
+              "_id": "CLASS_REFRESH_REQUEST",
+              "name": "RefreshTokenRequest",
+              "attributes": [
+                { "_type": "UMLAttribute", "name": "RefreshToken", "type": "string" }
+              ]
+            },
+            {
+              "_type": "UMLClass",
+              "_id": "CLASS_AUTH_RESPONSE",
+              "name": "AuthResponse",
+              "attributes": [
+                { "_type": "UMLAttribute", "name": "AccessToken", "type": "string" },
+                { "_type": "UMLAttribute", "name": "RefreshToken", "type": "string" },
+                { "_type": "UMLAttribute", "name": "Email", "type": "string" },
+                { "_type": "UMLAttribute", "name": "Role", "type": "string" }
+              ]
+            }
+          ]
+        },
+        {
+          "_type": "UMLPackage",
+          "_id": "PKG_SERVICES",
+          "name": "Services",
+          "ownedElements": [
+            {
+              "_type": "UMLInterface",
+              "_id": "INT_AUTH_SERVICE",
+              "name": "IAuthService"
+            },
+            {
+              "_type": "UMLClass",
+              "_id": "CLASS_AUTH_SERVICE",
+              "name": "AuthService"
+            },
+            {
+              "_type": "UMLInterface",
+              "_id": "INT_TOKEN_SERVICE",
+              "name": "ITokenService"
+            },
+            {
+              "_type": "UMLClass",
+              "_id": "CLASS_TOKEN_SERVICE",
+              "name": "TokenService"
+            },
+            {
+              "_type": "UMLInterface",
+              "_id": "INT_PASSWORD_HASHER",
+              "name": "IPasswordHasher"
+            },
+            {
+              "_type": "UMLClass",
+              "_id": "CLASS_PASSWORD_HASHER",
+              "name": "PasswordHasher"
+            }
+          ]
+        },
+        {
+          "_type": "UMLPackage",
+          "_id": "PKG_DATA",
+          "name": "Data",
+          "ownedElements": [
+            {
+              "_type": "UMLInterface",
+              "_id": "INT_USER_REPO",
+              "name": "IUserRepository"
+            },
+            {
+              "_type": "UMLClass",
+              "_id": "CLASS_USER_REPO",
+              "name": "UserRepository"
+            },
+            {
+              "_type": "UMLClass",
+              "_id": "CLASS_DB_CONTEXT",
+              "name": "AppDbContext"
+            }
+          ]
+        },
+        {
+          "_type": "UMLPackage",
+          "_id": "PKG_CONFIG",
+          "name": "Config",
+          "ownedElements": [
+            {
+              "_type": "UMLClass",
+              "_id": "CLASS_JWT_SETTINGS",
+              "name": "JwtSettings",
+              "attributes": [
+                { "_type": "UMLAttribute", "name": "Issuer", "type": "string" },
+                { "_type": "UMLAttribute", "name": "Audience", "type": "string" },
+                { "_type": "UMLAttribute", "name": "SecretKey", "type": "string" },
+                { "_type": "UMLAttribute", "name": "AccessTokenExpiryMinutes", "type": "int" },
+                { "_type": "UMLAttribute", "name": "RefreshTokenExpiryDays", "type": "int" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
